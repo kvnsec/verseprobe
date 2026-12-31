@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<samsung-appwidget-info xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:targetHost="lock_and_aod|cover"
+    app:widgetSize="tiny"
+    app:widgetStyle="monotone"
+    app:initialLayoutTiny="@layout/preview_sym_star_of_bethlehem"
+    app:previewLayoutTiny="@layout/preview_sym_star_of_bethlehem"
+    app:monotonePreviewLayoutTiny="@layout/preview_sym_star_of_bethlehem" />

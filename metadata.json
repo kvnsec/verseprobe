@@ -1,0 +1,6 @@
+{
+  "name": "Daily Verse",
+  "description": "100% free, offline daily Bible verse and Christian symbol Lock Screen & Home Screen widgets with non-repeating shuffle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

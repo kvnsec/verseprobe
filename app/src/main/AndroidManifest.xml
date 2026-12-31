@@ -1,0 +1,1593 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="internalOnly"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Strictly offline: ensure no transitive dependency ever merges INTERNET -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+
+    <!-- Exact alarm & boot rescheduling (SCHEDULE_EXACT_ALARM only, NO USE_EXACT_ALARM) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <meta-data
+            android:name="SamsungBasicInteraction"
+            android:value="SEP10" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".widget.VerseUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="com.example.action.SCHEDULED_VERSE_UPDATE" />
+                <action android:name="com.example.action.REFRESH_VERSE_NOW" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".widget.VerseLockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_verse_lock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_verse_lock" />
+        </receiver>
+        <receiver
+            android:name=".widget.VerseHomeWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_verse_home_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_verse_home" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymAlphaOmega1x1"
+            android:exported="true"
+            android:label="@string/sym_alpha_omega_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_alpha_omega_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymAlphaOmega2x1"
+            android:exported="true"
+            android:label="@string/sym_alpha_omega_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_alpha_omega_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymBible1x1"
+            android:exported="true"
+            android:label="@string/sym_bible_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_bible_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymBible2x1"
+            android:exported="true"
+            android:label="@string/sym_bible_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_bible_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymBlank1x1"
+            android:exported="true"
+            android:label="@string/sym_blank_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_blank_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymBlank2x1"
+            android:exported="true"
+            android:label="@string/sym_blank_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_blank_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCelticCross1x1"
+            android:exported="true"
+            android:label="@string/sym_celtic_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_celtic_cross_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCelticCross2x1"
+            android:exported="true"
+            android:label="@string/sym_celtic_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_celtic_cross_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymChiRho1x1"
+            android:exported="true"
+            android:label="@string/sym_chi_rho_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_chi_rho_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymChiRho2x1"
+            android:exported="true"
+            android:label="@string/sym_chi_rho_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_chi_rho_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCommunionCup1x1"
+            android:exported="true"
+            android:label="@string/sym_communion_cup_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_communion_cup_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCommunionCup2x1"
+            android:exported="true"
+            android:label="@string/sym_communion_cup_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_communion_cup_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCross1x1"
+            android:exported="true"
+            android:label="@string/sym_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_cross_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCross2x1"
+            android:exported="true"
+            android:label="@string/sym_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_cross_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCrownOfLife1x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_life_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_crown_of_life_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCrownOfLife2x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_life_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_crown_of_life_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCrownOfThorns1x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_thorns_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_crown_of_thorns_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymCrownOfThorns2x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_thorns_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_crown_of_thorns_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymDove1x1"
+            android:exported="true"
+            android:label="@string/sym_dove_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_dove_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymDove2x1"
+            android:exported="true"
+            android:label="@string/sym_dove_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_dove_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymDrapedCross1x1"
+            android:exported="true"
+            android:label="@string/sym_draped_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_draped_cross_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymDrapedCross2x1"
+            android:exported="true"
+            android:label="@string/sym_draped_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_draped_cross_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymEmptyTomb1x1"
+            android:exported="true"
+            android:label="@string/sym_empty_tomb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_empty_tomb_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymEmptyTomb2x1"
+            android:exported="true"
+            android:label="@string/sym_empty_tomb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_empty_tomb_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymFish1x1"
+            android:exported="true"
+            android:label="@string/sym_fish_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_fish_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymFish2x1"
+            android:exported="true"
+            android:label="@string/sym_fish_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_fish_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymFlame1x1"
+            android:exported="true"
+            android:label="@string/sym_flame_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_flame_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymFlame2x1"
+            android:exported="true"
+            android:label="@string/sym_flame_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_flame_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymGrapes1x1"
+            android:exported="true"
+            android:label="@string/sym_grapes_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_grapes_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymGrapes2x1"
+            android:exported="true"
+            android:label="@string/sym_grapes_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_grapes_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymHeartCross1x1"
+            android:exported="true"
+            android:label="@string/sym_heart_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_heart_cross_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymHeartCross2x1"
+            android:exported="true"
+            android:label="@string/sym_heart_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_heart_cross_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymIchthys1x1"
+            android:exported="true"
+            android:label="@string/sym_ichthys_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_ichthys_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymIchthys2x1"
+            android:exported="true"
+            android:label="@string/sym_ichthys_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_ichthys_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymLamb1x1"
+            android:exported="true"
+            android:label="@string/sym_lamb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_lamb_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymLamb2x1"
+            android:exported="true"
+            android:label="@string/sym_lamb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_lamb_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymMountain1x1"
+            android:exported="true"
+            android:label="@string/sym_mountain_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_mountain_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymMountain2x1"
+            android:exported="true"
+            android:label="@string/sym_mountain_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_mountain_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymNoahsArk1x1"
+            android:exported="true"
+            android:label="@string/sym_noahs_ark_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_noahs_ark_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymNoahsArk2x1"
+            android:exported="true"
+            android:label="@string/sym_noahs_ark_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_noahs_ark_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymOliveBranch1x1"
+            android:exported="true"
+            android:label="@string/sym_olive_branch_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_olive_branch_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymOliveBranch2x1"
+            android:exported="true"
+            android:label="@string/sym_olive_branch_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_olive_branch_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymOpenCross1x1"
+            android:exported="true"
+            android:label="@string/sym_open_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_open_cross_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymOpenCross2x1"
+            android:exported="true"
+            android:label="@string/sym_open_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_open_cross_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymRainbow1x1"
+            android:exported="true"
+            android:label="@string/sym_rainbow_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_rainbow_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymRainbow2x1"
+            android:exported="true"
+            android:label="@string/sym_rainbow_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_rainbow_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymShepherdsStaff1x1"
+            android:exported="true"
+            android:label="@string/sym_shepherds_staff_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_shepherds_staff_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymShepherdsStaff2x1"
+            android:exported="true"
+            android:label="@string/sym_shepherds_staff_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_shepherds_staff_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymStarOfBethlehem1x1"
+            android:exported="true"
+            android:label="@string/sym_star_of_bethlehem_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_star_of_bethlehem_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymStarOfBethlehem2x1"
+            android:exported="true"
+            android:label="@string/sym_star_of_bethlehem_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_star_of_bethlehem_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymStoneTablets1x1"
+            android:exported="true"
+            android:label="@string/sym_stone_tablets_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_stone_tablets_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymStoneTablets2x1"
+            android:exported="true"
+            android:label="@string/sym_stone_tablets_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_stone_tablets_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymSunrise1x1"
+            android:exported="true"
+            android:label="@string/sym_sunrise_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_sunrise_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymSunrise2x1"
+            android:exported="true"
+            android:label="@string/sym_sunrise_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_sunrise_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymThreeCrosses1x1"
+            android:exported="true"
+            android:label="@string/sym_three_crosses_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_three_crosses_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymThreeCrosses2x1"
+            android:exported="true"
+            android:label="@string/sym_three_crosses_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_three_crosses_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymThreeNails1x1"
+            android:exported="true"
+            android:label="@string/sym_three_nails_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_three_nails_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymThreeNails2x1"
+            android:exported="true"
+            android:label="@string/sym_three_nails_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_three_nails_2x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymWheat1x1"
+            android:exported="true"
+            android:label="@string/sym_wheat_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_wheat_1x1" />
+        </receiver>
+        <receiver
+            android:name=".widget.SymWheat2x1"
+            android:exported="true"
+            android:label="@string/sym_wheat_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_sym_wheat_2x1" />
+        </receiver>
+
+        <!-- Samsung One UI Lock Screen widgets -->
+        <receiver
+            android:name=".widget.VerseBriefWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_verse_lock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_verse" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_verse_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymAlphaOmega1x1"
+            android:exported="true"
+            android:label="@string/sym_alpha_omega_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_alpha_omega_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_alpha_omega_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymBible1x1"
+            android:exported="true"
+            android:label="@string/sym_bible_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_bible_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_bible_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymBlank1x1"
+            android:exported="true"
+            android:label="@string/sym_blank_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_blank_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_blank_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCelticCross1x1"
+            android:exported="true"
+            android:label="@string/sym_celtic_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_celtic_cross_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_celtic_cross_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymChiRho1x1"
+            android:exported="true"
+            android:label="@string/sym_chi_rho_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_chi_rho_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_chi_rho_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCommunionCup1x1"
+            android:exported="true"
+            android:label="@string/sym_communion_cup_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_communion_cup_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_communion_cup_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCross1x1"
+            android:exported="true"
+            android:label="@string/sym_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_cross_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_cross_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCrownOfLife1x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_life_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_crown_of_life_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_crown_of_life_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCrownOfThorns1x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_thorns_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_crown_of_thorns_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_crown_of_thorns_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymDove1x1"
+            android:exported="true"
+            android:label="@string/sym_dove_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_dove_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_dove_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymDrapedCross1x1"
+            android:exported="true"
+            android:label="@string/sym_draped_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_draped_cross_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_draped_cross_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymEmptyTomb1x1"
+            android:exported="true"
+            android:label="@string/sym_empty_tomb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_empty_tomb_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_empty_tomb_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymFish1x1"
+            android:exported="true"
+            android:label="@string/sym_fish_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_fish_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_fish_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymFlame1x1"
+            android:exported="true"
+            android:label="@string/sym_flame_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_flame_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_flame_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymGrapes1x1"
+            android:exported="true"
+            android:label="@string/sym_grapes_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_grapes_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_grapes_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymHeartCross1x1"
+            android:exported="true"
+            android:label="@string/sym_heart_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_heart_cross_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_heart_cross_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymIchthys1x1"
+            android:exported="true"
+            android:label="@string/sym_ichthys_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_ichthys_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_ichthys_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymLamb1x1"
+            android:exported="true"
+            android:label="@string/sym_lamb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_lamb_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_lamb_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymMountain1x1"
+            android:exported="true"
+            android:label="@string/sym_mountain_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_mountain_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_mountain_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymNoahsArk1x1"
+            android:exported="true"
+            android:label="@string/sym_noahs_ark_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_noahs_ark_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_noahs_ark_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymOliveBranch1x1"
+            android:exported="true"
+            android:label="@string/sym_olive_branch_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_olive_branch_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_olive_branch_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymOpenCross1x1"
+            android:exported="true"
+            android:label="@string/sym_open_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_open_cross_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_open_cross_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymRainbow1x1"
+            android:exported="true"
+            android:label="@string/sym_rainbow_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_rainbow_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_rainbow_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymShepherdsStaff1x1"
+            android:exported="true"
+            android:label="@string/sym_shepherds_staff_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_shepherds_staff_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_shepherds_staff_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymStarOfBethlehem1x1"
+            android:exported="true"
+            android:label="@string/sym_star_of_bethlehem_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_star_of_bethlehem_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_star_of_bethlehem_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymStoneTablets1x1"
+            android:exported="true"
+            android:label="@string/sym_stone_tablets_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_stone_tablets_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_stone_tablets_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymSunrise1x1"
+            android:exported="true"
+            android:label="@string/sym_sunrise_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_sunrise_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_sunrise_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymThreeCrosses1x1"
+            android:exported="true"
+            android:label="@string/sym_three_crosses_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_three_crosses_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_three_crosses_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymThreeNails1x1"
+            android:exported="true"
+            android:label="@string/sym_three_nails_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_three_nails_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_three_nails_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymWheat1x1"
+            android:exported="true"
+            android:label="@string/sym_wheat_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_wheat_1x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_wheat_1x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymAlphaOmega2x1"
+            android:exported="true"
+            android:label="@string/sym_alpha_omega_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_alpha_omega_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_alpha_omega_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymBible2x1"
+            android:exported="true"
+            android:label="@string/sym_bible_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_bible_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_bible_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymBlank2x1"
+            android:exported="true"
+            android:label="@string/sym_blank_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_blank_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_blank_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCelticCross2x1"
+            android:exported="true"
+            android:label="@string/sym_celtic_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_celtic_cross_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_celtic_cross_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymChiRho2x1"
+            android:exported="true"
+            android:label="@string/sym_chi_rho_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_chi_rho_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_chi_rho_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCommunionCup2x1"
+            android:exported="true"
+            android:label="@string/sym_communion_cup_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_communion_cup_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_communion_cup_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCross2x1"
+            android:exported="true"
+            android:label="@string/sym_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_cross_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_cross_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCrownOfLife2x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_life_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_crown_of_life_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_crown_of_life_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymCrownOfThorns2x1"
+            android:exported="true"
+            android:label="@string/sym_crown_of_thorns_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_crown_of_thorns_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_crown_of_thorns_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymDove2x1"
+            android:exported="true"
+            android:label="@string/sym_dove_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_dove_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_dove_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymDrapedCross2x1"
+            android:exported="true"
+            android:label="@string/sym_draped_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_draped_cross_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_draped_cross_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymEmptyTomb2x1"
+            android:exported="true"
+            android:label="@string/sym_empty_tomb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_empty_tomb_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_empty_tomb_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymFish2x1"
+            android:exported="true"
+            android:label="@string/sym_fish_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_fish_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_fish_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymFlame2x1"
+            android:exported="true"
+            android:label="@string/sym_flame_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_flame_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_flame_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymGrapes2x1"
+            android:exported="true"
+            android:label="@string/sym_grapes_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_grapes_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_grapes_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymHeartCross2x1"
+            android:exported="true"
+            android:label="@string/sym_heart_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_heart_cross_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_heart_cross_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymIchthys2x1"
+            android:exported="true"
+            android:label="@string/sym_ichthys_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_ichthys_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_ichthys_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymLamb2x1"
+            android:exported="true"
+            android:label="@string/sym_lamb_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_lamb_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_lamb_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymMountain2x1"
+            android:exported="true"
+            android:label="@string/sym_mountain_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_mountain_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_mountain_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymNoahsArk2x1"
+            android:exported="true"
+            android:label="@string/sym_noahs_ark_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_noahs_ark_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_noahs_ark_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymOliveBranch2x1"
+            android:exported="true"
+            android:label="@string/sym_olive_branch_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_olive_branch_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_olive_branch_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymOpenCross2x1"
+            android:exported="true"
+            android:label="@string/sym_open_cross_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_open_cross_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_open_cross_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymRainbow2x1"
+            android:exported="true"
+            android:label="@string/sym_rainbow_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_rainbow_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_rainbow_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymShepherdsStaff2x1"
+            android:exported="true"
+            android:label="@string/sym_shepherds_staff_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_shepherds_staff_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_shepherds_staff_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymStarOfBethlehem2x1"
+            android:exported="true"
+            android:label="@string/sym_star_of_bethlehem_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_star_of_bethlehem_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_star_of_bethlehem_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymStoneTablets2x1"
+            android:exported="true"
+            android:label="@string/sym_stone_tablets_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_stone_tablets_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_stone_tablets_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymSunrise2x1"
+            android:exported="true"
+            android:label="@string/sym_sunrise_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_sunrise_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_sunrise_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymThreeCrosses2x1"
+            android:exported="true"
+            android:label="@string/sym_three_crosses_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_three_crosses_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_three_crosses_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymThreeNails2x1"
+            android:exported="true"
+            android:label="@string/sym_three_nails_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_three_nails_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_three_nails_2x1_oneui" />
+        </receiver>
+        <receiver
+            android:name=".widget.BriefSymWheat2x1"
+            android:exported="true"
+            android:label="@string/sym_wheat_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/brief_sym_wheat_2x1" />
+            <meta-data
+                android:name="samsung.appwidget.monotone.info"
+                android:resource="@xml/brief_sym_wheat_2x1_oneui" />
+        </receiver>
+    </application>
+</manifest>

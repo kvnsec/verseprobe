@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<samsung-appwidget-info xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:targetHost="lock_and_aod|cover"
+    app:widgetSize="small|medium"
+    app:widgetStyle="monotone"
+    app:initialLayoutSmall="@layout/preview_sym_olive_branch"
+    app:initialLayoutMedium="@layout/preview_sym_olive_branch"
+    app:previewLayoutSmall="@layout/preview_sym_olive_branch"
+    app:previewLayoutMedium="@layout/preview_sym_olive_branch"
+    app:monotonePreviewLayoutSmall="@layout/preview_sym_olive_branch"
+    app:monotonePreviewLayoutMedium="@layout/preview_sym_olive_branch" />
